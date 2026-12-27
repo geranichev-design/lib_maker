@@ -1,0 +1,391 @@
+.board:has(.componentCanvas) {
+  max-width: 1440px;
+  min-width: min(310px, 100%);
+}
+.componentCanvas section + section {
+  margin-top: 36px;
+}
+.componentCanvas h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 19px;
+  letter-spacing: -0.04em;
+  margin: 0 0 14px;
+}
+.componentCanvas h2::before {
+  content: "";
+  height: 7px;
+  width: 7px;
+  background: var(--signal);
+}
+.componentCanvas h2 small,
+.sampleTitle span {
+  font: 11px var(--mono);
+  color: var(--muted);
+  letter-spacing: 0;
+}
+.componentCanvas h2::after {
+  content: "";
+  height: 1px;
+  background: #caccbf;
+  flex: 1;
+}
+.sampleGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(256px, 100%), 1fr));
+  gap: 14px;
+}
+.sampleGrid[data-compound="true"] {
+  grid-template-columns: repeat(auto-fill, minmax(min(370px, 100%), 1fr));
+}
+.sampleGrid article {
+  min-width: 0;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  background: var(--grain), #fffefa;
+  border: 1px solid #d1d3cb;
+  box-shadow: 0 3px 7px -5px #1f251d42;
+  border-radius: 2px;
+}
+.sampleTitle {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px 15px;
+  border-bottom: 1px solid #e7e8e1;
+}
+.sampleTitle strong {
+  overflow-wrap: anywhere;
+  font-weight: 560;
+}
+.sampleTitle svg {
+  margin-left: auto;
+  color: var(--muted);
+  width: 14px;
+}
+.canvasSample {
+  min-height: 116px;
+  padding: 18px 12px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  flex: 1;
+  overflow: hidden;
+}
+.canvasSample > .ui {
+  max-width: 100%;
+}
+.sampleGrid[data-compound="true"] .canvasSample {
+  min-height: 190px;
+}
+.sampleGrid article > button {
+  position: absolute;
+  inset: 0;
+  border-radius: 0;
+  background: transparent;
+  z-index: 1;
+  scroll-margin: 18px;
+}
+.sampleGrid article:hover {
+  border-color: #858880;
+}
+.sampleGrid article[data-selected="true"] {
+  border-color: var(--signal);
+  box-shadow: 0 0 0 1px var(--signal);
+}
+.sampleGrid article:is(:hover, [data-selected="true"]) .sampleTitle svg {
+  color: var(--signal);
+}
+@container (max-width:1080px) {
+  .toolstrip .tabs svg {
+    display: none;
+  }
+  .toolstrip .tabs {
+    gap: 12px;
+  }
+  .toolstrip .bar .componentName {
+    display: none !important;
+  }
+}
+@container (max-width:710px) {
+  .toolstrip .tabs {
+    min-width: 0;
+    gap: 10px;
+  }
+  .toolstrip .tabs button {
+    flex: none;
+    font-size: 12px;
+  }
+}
+@container (max-width:460px) {
+  .sampleGrid {
+    gap: 10px;
+  }
+  .canvasSample {
+    min-height: 96px;
+  }
+}
+
+@container (max-width:420px) {
+  .shell .toolstrip .tabs {
+    gap: 6px;
+  }
+  .shell .toolstrip .tabs button {
+    font-size: 11px;
+    padding-inline: 1px;
+  }
+}
+.arrange {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.arrange button {
+  font-size: 12px;
+  gap: 6px;
+  border: 1px solid var(--line);
+  background: var(--paper, #fffefa);
+}
+.componentCanvas[data-free="true"] .sampleGrid {
+  grid-template-columns: repeat(3, 320px);
+  gap: 24px;
+}
+.componentCanvas[data-free="true"] .sampleTitle {
+  padding-left: 36px;
+}
+.sampleGrid article > button.dragHandle {
+  inset: 0 0 auto;
+  height: 39px;
+  cursor: grab;
+  touch-action: none;
+  justify-content: start;
+  color: var(--muted);
+  z-index: 2;
+}
+.sampleGrid article > button.dragHandle:active {
+  cursor: grabbing;
+}
+.sampleGrid article:has(.dragHandle):is(:focus-within, :hover) {
+  z-index: 5 !important;
+}
+@media (max-width: 900px) {
+  .shell .left h4:has(button) {
+    margin: 0;
+    align-self: center;
+    order: -1;
+  }
+  .shell .left h4 span {
+    display: none;
+  }
+  .shell .left h4 button {
+    border: 1px dashed var(--line);
+    width: 32px;
+    height: 32px;
+  }
+}
+.canvasSample {
+  position: relative;
+}
+.layerMark {
+  position: absolute;
+  pointer-events: none;
+  outline: 1px solid var(--signal);
+  outline-offset: 2px;
+  background: #ff55000a;
+}
+.shell .propertyPop .canvasLayers {
+  padding: 12px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid var(--line);
+}
+.canvasLayers small {
+  font: 11px var(--mono);
+  color: var(--muted);
+}
+.canvasLayers details {
+  width: 100%;
+}
+.canvasLayers summary {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  font-weight: 550;
+  cursor: pointer;
+}
+.canvasLayers details > div {
+  max-height: 165px;
+  overflow: auto;
+  margin-top: 6px;
+}
+.canvasLayers details button {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  padding: 7px;
+  gap: 6px;
+}
+.canvasLayers details button[aria-pressed="true"] {
+  background: var(--desk);
+  box-shadow: inset 2px 0 var(--signal);
+}
+.canvasLayers details button span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.canvas:has(.componentCanvas[data-free="true"]) {
+  padding: 0;
+  overflow-anchor: none;
+  scrollbar-width: none;
+  touch-action: none;
+}
+.board:has(.componentCanvas[data-free="true"]) {
+  margin: 0;
+}
+.componentCanvas[data-free="true"] {
+  position: relative;
+  background:
+    linear-gradient(#55594c0d 1px, transparent 1px),
+    linear-gradient(90deg, #55594c0d 1px, transparent 1px), var(--desk);
+  background-size: 24px 24px;
+  cursor: grab;
+}
+.componentCanvas[data-free="true"] .arrange {
+  position: sticky;
+  top: 0;
+  left: 0;
+  background: #fafaf8f5;
+  width: 100cqw;
+  max-width: 100cqw;
+  z-index: 9;
+  padding: 9px;
+  border-bottom: 1px solid var(--line);
+  overflow: auto;
+  white-space: nowrap;
+  cursor: default;
+}
+.componentCanvas[data-free="true"] .arrange > * {
+  flex: none;
+}
+.arrange small {
+  color: var(--muted);
+  font-size: 11px;
+}
+.arrange form {
+  display: flex;
+}
+.arrange input {
+  width: 120px;
+  padding: 5px;
+  border: 1px solid var(--line);
+}
+.arrange button[aria-pressed="true"],
+.sampleGrid .multiPick[aria-pressed="true"] {
+  box-shadow: inset 0 -2px var(--signal);
+}
+.componentCanvas[data-free="true"] h2 {
+  display: none;
+}
+.componentCanvas[data-free="true"] section {
+  margin: 0;
+}
+.componentCanvas[data-free="true"] .sampleGrid article {
+  position: absolute;
+  width: 320px;
+  margin: 68px 0 0 24px;
+  cursor: default;
+}
+.componentCanvas[data-free="true"] .sampleTitle > svg {
+  visibility: hidden;
+}
+.componentCanvas[data-free="true"] .canvasSample {
+  max-height: 392px;
+}
+.sampleGrid article > button.multiPick {
+  inset: 5px 5px auto auto;
+  z-index: 3;
+  width: 30px;
+  height: 30px;
+  padding: 7px;
+}
+.sampleGrid article[data-marked="true"] {
+  outline: 2px solid var(--signal);
+  outline-offset: 3px;
+}
+.sectionTag {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  font: 11px var(--mono);
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.snapCross {
+  position: absolute;
+  pointer-events: none;
+  margin: 68px 0 0 24px;
+  color: #bf400f;
+  z-index: 7;
+}
+.snapCross span {
+  position: absolute;
+  bottom: 6px;
+  white-space: nowrap;
+  background: white;
+  font: 12px var(--mono);
+}
+.snapCross:before,
+.snapCross:after {
+  content: "";
+  position: absolute;
+  border-top: 1px dashed var(--signal);
+  width: 300vw;
+  left: -150vw;
+}
+.snapCross:after {
+  transform: rotate(90deg);
+}
+.arrange select {
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  max-width: 150px;
+}
+.componentCanvas[data-free="true"] [data-sample] {
+  scroll-margin-top: 82px;
+}
+
+.sampleGrid article[data-marked="true"][data-selected="true"] {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--signal);
+}
+.componentCanvas[data-free="true"] .arrange {
+  gap: 5px;
+}
+.componentCanvas[data-free="true"] .arrange button {
+  padding: 7px 8px;
+}
+@container (max-width:620px) {
+  .arrange small {
+    display: none;
+  }
+  .componentCanvas[data-free="true"] .arrange {
+    flex-wrap: wrap;
+    white-space: normal;
+  }
+  .componentCanvas[data-free="true"] .sampleGrid article,
+  .snapCross {
+    margin-top: 132px;
+  }
+  .componentCanvas[data-free="true"] [data-sample] {
+    scroll-margin-top: 140px;
+  }
+}

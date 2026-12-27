@@ -1,0 +1,363 @@
+.ui {
+  border: 1px solid #dedfe8;
+  background: white;
+  color: #262631;
+  line-height: 1.25;
+  max-width: 100%;
+}
+button.ui,
+.ui.Checkbox,
+.ui.Switch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  cursor: pointer;
+  font-weight: 550;
+  white-space: nowrap;
+}
+.ui.Button {
+  background: var(--c);
+  color: white;
+  border-color: transparent;
+}
+.Button.Secondary {
+  background: color-mix(in srgb, var(--c) 11%, white);
+  color: var(--c);
+}
+.Button.Outline,
+.ui.Modal {
+  color: var(--c);
+  background: white;
+  border-color: var(--c);
+}
+.Button.Ghost {
+  background: transparent;
+  color: var(--c);
+}
+.ui:hover,
+.ui.Hover {
+  filter: brightness(0.93);
+  border-color: var(--c);
+}
+.ui:active,
+.ui.Active {
+  filter: brightness(0.82);
+}
+.ui.Focus,
+.ui:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--c) 25%, transparent);
+  outline-offset: 2px;
+}
+.ui:disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+.ui.Card,
+.ui.Form,
+.ui.Table {
+  display: grid;
+  gap: 14px;
+  min-width: 230px;
+  border-top: 3px solid var(--c);
+}
+.ui header,
+dialog header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.ui input {
+  accent-color: var(--c);
+}
+.ui.Switch input {
+  appearance: none;
+  width: 32px;
+  height: 18px;
+  border-radius: 20px;
+  background: #ddd;
+  padding: 3px;
+}
+.Switch input:checked {
+  background: var(--c);
+}
+.Switch input:before {
+  display: block;
+  content: "";
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: white;
+}
+.Switch input:checked:before {
+  margin-left: auto;
+}
+.drop {
+  position: relative;
+}
+.drop .menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 2;
+  background: white;
+  padding: 12px;
+  box-shadow: 0 4px 16px #25253522;
+}
+dialog {
+  border: 0;
+  box-shadow: 0 12px 48px #24213e20;
+  max-width: 94vw;
+}
+dialog::backdrop {
+  background: #17152b55;
+}
+dialog header {
+  padding: 12px 0;
+  font-weight: 600;
+}
+.spin {
+  animation: spin 1s infinite linear;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.ui.Error,
+.ui.Warning,
+.ui.Success,
+.ui.Selected,
+.ui.Open {
+  border-color: var(--tone, var(--c)) !important;
+}
+.Error {
+  --tone: #cb3444;
+}
+.Warning {
+  --tone: #b25a00;
+}
+.Success {
+  --tone: #098563;
+}
+.ui.Read.Only {
+  background: #f3f4f7;
+}
+.ui.Selected {
+  outline: 2px solid var(--c);
+  outline-offset: 1px;
+}
+.ui:is(.Checkbox, .Switch, .Card)[class$="Disabled"] {
+  opacity: 0.48;
+  cursor: default;
+}
+.hint,
+.notice {
+  display: block;
+  color: var(--tone, #696780);
+  font-size: 12px;
+  margin: 4px 0;
+}
+.notice {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  min-height: 80px;
+}
+.rolePicker {
+  min-width: 0;
+}
+.selectField {
+  position: relative;
+  min-width: 0;
+}
+.rolePicker select {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  text-overflow: ellipsis;
+}
+.selectField > .selectArrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.ui.Dropdown > :is(svg, img) {
+  margin-left: auto;
+  flex: none;
+}
+
+.simulated {
+  display: inline-grid;
+  gap: 4px;
+}
+.drop.simulated .menu {
+  position: static;
+  border: 1px solid #eee;
+}
+.inlineModal {
+  display: grid;
+  gap: 12px;
+  box-shadow: 0 4px 18px #15153518;
+}
+.assembly .part {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.assembly .fill > :is(.ui, .drop, .rolePicker),
+.assembly .fill > .drop > button {
+  width: 100%;
+}
+.assembly.Disabled {
+  opacity: 0.5;
+}
+.assembly:empty {
+  min-height: 50px;
+  border-style: dashed;
+}
+.ui:is(.Icon, .Label, .Typography, .Spinner, .Link, .Divider, .RadioButton) {
+  background: transparent;
+  border: 0;
+  color: var(--tone, var(--c));
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.ui:is(.Label, .Typography, .RadioButton) {
+  color: var(--tone, #292937);
+}
+.ui.RadioButton {
+  cursor: pointer;
+}
+.ui.Label.Required b {
+  color: #da364d;
+}
+.ui.Badge,
+.ui.Avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: color-mix(in srgb, var(--tone, var(--c)) 12%, white);
+  color: var(--tone, var(--c));
+  font-weight: 600;
+  border: 0;
+}
+.ui.Avatar {
+  position: relative;
+}
+.Avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+}
+.Avatar:is(.Online, .Busy, .Offline)::after {
+  content: "";
+  width: 22%;
+  height: 22%;
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  border-radius: 100%;
+  background: #12a675;
+  border: 2px solid white;
+}
+.Avatar.Busy::after {
+  background: #da364d;
+}
+.Avatar.Offline::after {
+  background: #9092a0;
+}
+.ui.Disabled,
+.ui.Muted,
+.ui.Optional,
+.ui.RadioButton:has(input:disabled) {
+  opacity: 0.48;
+}
+.ui.Typography.Heading,
+.ui.Label {
+  font-weight: 600;
+}
+.ui.Link {
+  text-decoration: underline;
+}
+.ui.Link.Visited {
+  color: #7c3b9c;
+}
+.ui.Divider {
+  width: 100%;
+  min-width: 100px;
+  min-height: 14px;
+  vertical-align: middle;
+}
+.ui.Divider::before,
+.ui.Divider:has(span)::after {
+  content: "";
+  flex: 1;
+  border-top: var(--lineWidth) solid currentColor;
+}
+.ui.Divider.Dashed::before {
+  border-top-style: dashed;
+}
+.ui.Divider.Dotted::before {
+  border-top-style: dotted;
+}
+.ui.Divider.Vertical {
+  width: 1px;
+  min-width: 0;
+  height: 54px;
+  flex-direction: column;
+}
+.ui.Divider.Vertical::before {
+  border-left: var(--lineWidth) solid currentColor;
+  border-top: 0;
+}
+.ui.Textarea {
+  font-family: inherit;
+  resize: vertical;
+  width: 100%;
+}
+.ui.Slider,
+.ui.Progress {
+  width: 100%;
+  min-width: 100px;
+  accent-color: var(--tone, var(--c));
+}
+.ui.Progress {
+  height: 10px;
+  border: 0;
+  background: #ececf4;
+  overflow: hidden;
+}
+.ui.Progress::-webkit-progress-bar {
+  background: #ececf4;
+}
+.ui.Progress::-webkit-progress-value {
+  background: var(--tone, var(--c));
+}
+.tipWrap {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.tipWrap [role="tooltip"] {
+  order: -1;
+  background: #262631;
+  color: white;
+  overflow-wrap: anywhere;
+}
+.tipWrap .Bottom + [role="tooltip"] {
+  order: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui {
+    transition-duration: 0ms !important;
+  }
+}

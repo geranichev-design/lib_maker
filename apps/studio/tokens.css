@@ -1,0 +1,400 @@
+.tokenPage {
+  container-type: inline-size;
+  min-width: 0;
+  scroll-padding-top: 72px;
+}
+.tkHead,
+.tkLine,
+.tkSearch,
+.tkTitle,
+.tkValue,
+.tkRow,
+.tkPreview,
+.tkOptions,
+.tkTypes button,
+.tkTheme label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.tkHead {
+  position: sticky;
+  top: -20px;
+  z-index: 2;
+  background: var(--stock);
+  border-bottom: 1px solid var(--line);
+  padding: 15px 0;
+  flex-wrap: wrap;
+}
+.shell .tokenPage h2 {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  margin: 0 auto 0 0;
+}
+.tkHead h2 small,
+.tkTypes small {
+  font: 11px var(--mono);
+  letter-spacing: 0;
+}
+.tokenStudio button {
+  font-size: 12px;
+  border-radius: 3px;
+  gap: 7px;
+}
+.tkSearch {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  padding: 0 10px;
+  color: var(--muted);
+  width: min(240px, 38%);
+}
+.shell .tokenPage .tkSearch input {
+  width: 100%;
+  min-width: 0;
+  background: none;
+  border: 0;
+  outline: none;
+  font-size: 13px;
+  padding: 9px 0;
+}
+.tkSearch:focus-within {
+  outline: 1px solid var(--ink);
+}
+.tkBody {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+  padding-top: 14px;
+}
+.tkTypes {
+  position: sticky;
+  top: 62px;
+  max-height: calc(90dvh - 160px);
+  overflow: auto;
+}
+.tkTypes button {
+  width: 100%;
+  justify-content: start;
+  text-align: left;
+  color: #53554e;
+  padding: 9px 8px;
+  font-weight: 440;
+  line-height: 1.3;
+}
+.tkTypes button:first-child {
+  margin-bottom: 6px;
+  border-bottom: 1px solid var(--line);
+}
+.tkTypes small {
+  margin-left: auto;
+}
+.tokenStudio button:hover:not(.primary, :disabled) {
+  background: var(--desk);
+}
+.tokenStudio button[aria-pressed="true"] {
+  background: #e8e9e3;
+  color: var(--ink);
+  box-shadow: inset 2px 0 var(--signal);
+  font-weight: 600;
+}
+.tkList {
+  min-width: 0;
+}
+.tkTitle {
+  justify-content: space-between;
+  font: 11px var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: #575951;
+  padding: 4px 3px;
+  min-height: 37px;
+}
+.tkTitle button {
+  padding: 5px;
+}
+.tkList section + section {
+  margin-top: 15px;
+}
+.tkList article {
+  border: 1px solid var(--line);
+  background: white;
+}
+.tkList article + article {
+  border-top: 0;
+}
+.tkList article[data-active="true"] {
+  box-shadow: inset 2px 0 var(--signal);
+}
+.tkRow {
+  padding: 8px 10px;
+  gap: 12px;
+  min-height: 58px;
+}
+.tkName {
+  flex: 1;
+  justify-content: start;
+  text-align: left;
+  min-width: 0;
+  padding: 3px;
+  font: 500 13px var(--mono);
+  overflow-wrap: anywhere;
+}
+.tkName > span:last-child {
+  min-width: 0;
+}
+.tkName small {
+  display: block;
+  font: 11px var(--mono);
+  margin-top: 4px;
+}
+.tkPreview {
+  height: 32px;
+  width: 32px;
+  flex: none;
+  justify-content: center;
+  border-radius: 3px;
+  background: #f3f4ef;
+  box-shadow: inset 0 0 0 1px #23242014;
+  overflow: hidden;
+}
+.tkPreview > span {
+  white-space: nowrap;
+  line-height: 1;
+}
+.tkPreview i {
+  display: block;
+  background: #55574e;
+  height: 10px;
+}
+.tkPreview.spacing i {
+  background: repeating-linear-gradient(
+    135deg,
+    #ed582752 0 2px,
+    transparent 2px 4px
+  );
+  border-inline: 1px solid var(--signal);
+  height: 17px;
+}
+.tkValue,
+.tokenStudio .tkAlias {
+  width: 142px;
+  min-width: 0;
+  height: 34px;
+  gap: 5px;
+  border: 1px solid var(--line);
+  padding: 0 8px;
+  background: #fdfdfb;
+  border-radius: 3px;
+  font: 12px var(--mono);
+}
+.tkValue:focus-within {
+  outline: 1px solid var(--ink);
+}
+.tkValue:has([aria-invalid="true"]) {
+  outline: 1px solid #b93a24;
+}
+.tkValue input:not([type="color"]) {
+  flex: 1;
+}
+.tkValue span {
+  white-space: nowrap;
+  flex: none;
+  color: var(--muted);
+  font-size: 11px;
+}
+.shell .tokenPage .tkValue input:not(.ui) {
+  padding: 0;
+  outline: none;
+  width: 100%;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  font: 12px var(--mono);
+}
+.shell .tokenPage .tkValue input[type="color"] {
+  cursor: pointer;
+  flex: none;
+  width: 23px;
+  height: 24px;
+}
+.tkAlias {
+  justify-content: start;
+  overflow: hidden;
+}
+.tkAlias svg {
+  color: var(--muted);
+}
+.tkCount {
+  font: 12px var(--mono);
+  color: var(--muted);
+  width: 70px;
+}
+.tkCount svg:last-child {
+  margin-left: auto;
+}
+.tkCount[aria-expanded="true"] svg:last-child {
+  transform: rotate(180deg);
+}
+.tkDetail {
+  margin: 0 14px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.tkLine,
+.tkOptions,
+.tkTheme label {
+  flex-wrap: wrap;
+}
+.tkLine label {
+  margin-right: auto;
+  max-width: 100%;
+}
+.tkDetail p {
+  margin: 6px 0;
+}
+.tkDetail summary {
+  cursor: pointer;
+  font-weight: 550;
+  padding: 8px 0;
+}
+.bindTargets {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+  gap: 7px;
+  max-height: 190px;
+  overflow: auto;
+  margin-bottom: 14px;
+}
+.bindTargets label {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  cursor: pointer;
+}
+.tkForm {
+  padding: 14px;
+  background: white;
+  border: 1px solid var(--line);
+  margin-top: 14px;
+}
+.tkLine strong {
+  margin-right: auto;
+}
+.tkForm .tkLine > input {
+  flex: 1;
+  min-width: 120px;
+}
+.tkOptions {
+  gap: 4px;
+  margin: 10px 0;
+}
+.tkOptions button {
+  padding: 7px 9px;
+  border: 1px solid var(--line);
+}
+.tkEmpty {
+  padding: 40px 12px;
+  text-align: center;
+  color: var(--muted);
+  border: 1px dashed var(--line);
+  margin-top: 8px;
+}
+.tkEmpty button {
+  display: flex;
+  margin: 12px auto 0;
+}
+.tkToggle {
+  display: none;
+}
+.tkTheme {
+  padding: 8px 0;
+  font-size: 12px;
+}
+.tkTheme label {
+  flex-wrap: nowrap;
+}
+.tokenPage .dsSample {
+  margin-top: 20px;
+}
+@container (max-width:610px) {
+  .tkBody {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 5px;
+  }
+  .tkTypes {
+    position: static;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px;
+    max-height: none;
+  }
+  .tkTypes button {
+    width: auto;
+    border: 1px solid var(--line);
+    padding: 6px;
+    font-size: 11px;
+  }
+  .tkTypes button:first-child {
+    margin: 0;
+    border: none;
+  }
+  .tkTypes svg {
+    display: none;
+  }
+  .tkTypes small {
+    font-size: 10px;
+  }
+}
+@container (max-width:520px) {
+  .tkHead {
+    top: -12px;
+    padding: 10px 0;
+  }
+  .tkSearch {
+    order: 3;
+    width: 100%;
+  }
+  .tkTypes:not([data-open="true"]) {
+    display: none;
+  }
+  .tkToggle {
+    display: flex;
+    justify-content: space-between;
+    border: 1px solid var(--line);
+  }
+  .tkRow {
+    gap: 4px;
+    padding: 6px;
+  }
+  .tkValue,
+  .tokenStudio .tkAlias {
+    width: 108px;
+    font-size: 11px;
+    padding: 0 5px;
+  }
+  .tkCount {
+    width: 40px;
+    padding: 3px;
+  }
+  .tkCount svg:first-child {
+    display: none;
+  }
+  .tkPreview {
+    width: 27px;
+    height: 27px;
+  }
+  .tkName {
+    font-size: 11px;
+  }
+  .tkForm .tkValue {
+    width: 130px;
+  }
+  .tokenPage {
+    scroll-padding-top: 110px;
+  }
+}

@@ -1,0 +1,350 @@
+.shell .top .brand {
+  width: auto;
+  margin: 0 clamp(6px, 2vw, 38px) 0 0;
+}
+.primaryNav {
+  display: flex;
+  align-self: stretch;
+  gap: clamp(3px, 0.65vw, 12px);
+  margin-right: auto;
+}
+.shell .primaryNav button {
+  border-radius: 0;
+  gap: 7px;
+  color: var(--muted);
+  padding: 0 9px;
+  position: relative;
+  flex: none;
+}
+.shell .primaryNav button[aria-current] {
+  color: var(--ink);
+  font-weight: 600;
+}
+.primaryNav button[aria-current]:after {
+  position: absolute;
+  content: "";
+  bottom: -1px;
+  inset-inline: 7px;
+  height: 2px;
+  background: var(--signal);
+}
+.primaryNav button[aria-current] svg {
+  color: var(--signal);
+}
+.shell .top {
+  white-space: nowrap;
+}
+.shell .top .saved {
+  margin: 0;
+}
+.shell:not([data-section="Компоненти"], [data-section="Полотно"])
+  > :is(.left, .workspace) {
+  display: none;
+}
+.shell > :is(.systemPanel, .iconLibrary, .fontLibrary) {
+  grid-column: 1/-1;
+  grid-row: 2/-1;
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  min-height: 0;
+  overflow-wrap: anywhere;
+  color: var(--ink);
+  background: transparent;
+}
+.shell .fontLibrary {
+  overflow: auto;
+  padding: 24px max(18px, calc((100% - 1020px) / 2));
+}
+.shell > :is(.iconLibrary, .fontLibrary) > header {
+  display: flex;
+  align-items: center;
+  font-size: 18px;
+  font-weight: 600;
+}
+.shell .dsBody[data-standalone="true"] {
+  display: flex;
+  flex-direction: column;
+}
+.shell .dsBody main {
+  min-width: 0;
+  min-height: 0;
+  flex: 1;
+}
+.shell .dsBody[data-standalone="true"] main {
+  padding-inline: max(20px, calc((100% - 1100px) / 2));
+}
+.shell .dsBody[data-standalone="true"] .typeStyles input {
+  width: 100%;
+}
+.shell .dsBody nav {
+  border-right: 1px solid var(--line);
+}
+@media (max-width: 1330px) {
+  .shell .top {
+    gap: 6px;
+    padding-inline: 12px;
+  }
+  .shell .primaryNav button {
+    padding: 0 6px;
+    gap: 5px;
+    font-size: 12px;
+  }
+  .shell .top .brand {
+    margin-right: 6px;
+  }
+  .shell .top .saved {
+    font-size: 0;
+    gap: 0;
+  }
+}
+@media (max-width: 1160px) {
+  .shell .primaryNav svg {
+    display: none;
+  }
+  .shell .top .primary {
+    padding-inline: 10px;
+  }
+}
+@media (max-width: 1010px) {
+  .shell:not([data-focus="true"]) {
+    grid-template-rows: 94px minmax(0, 1fr);
+  }
+  .shell .top {
+    display: grid;
+    grid-template-columns: 1fr auto auto auto auto;
+    grid-template-rows: 52px 41px;
+    gap: 0 6px;
+    padding: 0 12px;
+  }
+  .shell .top .primary {
+    justify-self: end;
+  }
+  .shell .primaryNav {
+    grid-column: 1/-1;
+    grid-row: 2;
+    width: 100%;
+    overflow: auto;
+    gap: 8px;
+    border-top: 1px solid var(--line);
+    scrollbar-width: none;
+  }
+  .shell .primaryNav button {
+    flex: 1 0 auto;
+  }
+  .shell .primaryNav svg {
+    display: block;
+  }
+  .primaryNav button[aria-current]:after {
+    bottom: 0;
+  }
+  .shell .top .saved {
+    display: flex;
+    font-size: 11px;
+    gap: 5px;
+  }
+}
+@media (max-width: 900px) {
+  .shell:not([data-focus="true"]) {
+    grid-template-rows: 94px 52px minmax(0, 1fr);
+  }
+}
+@media (max-width: 800px) {
+  .shell .primaryNav {
+    gap: 2px;
+  }
+  .shell .primaryNav svg {
+    display: none;
+  }
+  .shell .dsBody[data-standalone="true"] main {
+    padding-inline: 12px;
+  }
+  .shell .top .saved {
+    font-size: 0;
+    gap: 0;
+  }
+}
+@media (max-width: 530px) {
+  .shell .top {
+    padding: 0 7px;
+    gap: 0 3px;
+  }
+  .shell .top .brand {
+    width: auto;
+    font-size: 18px;
+    gap: 5px;
+  }
+  .shell .primaryNav {
+    gap: 0;
+  }
+  .shell .primaryNav button {
+    font-size: 11.5px;
+    padding: 0 7px;
+  }
+  .shell .top a {
+    font-size: 0;
+    gap: 0;
+  }
+  .shell .top a svg {
+    display: block;
+  }
+  .shell .top .primary {
+    padding: 8px;
+  }
+}
+@media (max-width: 365px) {
+  .shell .top .brand {
+    font-size: 0;
+    gap: 0;
+  }
+}
+@media (max-width: 440px) {
+  .shell .primaryNav button {
+    font-size: 11px;
+    padding-inline: 3px;
+  }
+  .shell .primaryNav button:after {
+    inset-inline: 2px;
+  }
+}
+@media (max-width: 365px) {
+  .shell .primaryNav button:last-child {
+    font-size: 0;
+    gap: 0;
+  }
+  .shell .primaryNav button:last-child svg {
+    display: block;
+  }
+  .shell .primaryNav button {
+    font-size: 10.5px;
+    padding-inline: 2px;
+  }
+}
+.shell .left .hiddenToggle {
+  font-size: 12px;
+  color: var(--muted);
+  flex: none;
+}
+.shell .left .hiddenToggle[aria-pressed="true"] {
+  color: var(--ink);
+  background: var(--desk);
+}
+.emptyLibrary {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.shell .deleteActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+.shell button.deleteForever {
+  color: white;
+  background: #b52c21;
+  padding: 10px 14px;
+  border-radius: 3px;
+}
+.deleteImpact {
+  background: var(--desk);
+  padding: 14px;
+}
+.deleteImpact ul {
+  max-height: 23vh;
+  overflow: auto;
+  padding-left: 18px;
+  line-height: 1.6;
+}
+.deleteImpact p {
+  margin-bottom: 0;
+}
+.shell dialog:has(.deleteActions) {
+  max-height: 90dvh;
+  overflow: auto;
+}
+.shell dialog:has(.import) {
+  width: min(490px, 96vw);
+  max-height: 92dvh;
+  overflow: auto;
+}
+.import .sourceTabs {
+  display: flex;
+  gap: 12px;
+  margin: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+.import .sourceTabs button[aria-pressed="true"] {
+  box-shadow: inset 0 -2px var(--signal);
+  border-radius: 0;
+}
+.import form,
+.import label {
+  display: grid;
+  gap: 11px;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+.import label {
+  gap: 6px;
+  font-weight: 500;
+}
+.import input,
+.import select {
+  max-width: 100%;
+  min-width: 0;
+  padding: 9px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: white;
+}
+.import small,
+.import details {
+  font-size: 12px;
+  line-height: 1.5;
+}
+.import summary {
+  cursor: pointer;
+}
+.import .fullFile,
+.import details a {
+  padding: 0;
+  justify-self: start;
+  text-decoration: underline;
+}
+.import .dsError {
+  color: #ac3418;
+}
+
+.canvasContext {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex: 1;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.canvasContext button {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 600;
+  color: var(--ink);
+}
+@media (max-width: 620px) {
+  .canvasContext > :is(span, svg) {
+    display: none;
+  }
+}
+@media (max-width: 480px) {
+  .shell .primaryNav button:nth-child(n + 4) {
+    font-size: 0;
+    gap: 0;
+    min-width: 32px;
+  }
+  .shell .primaryNav button:nth-child(n + 4) svg {
+    display: block;
+  }
+}

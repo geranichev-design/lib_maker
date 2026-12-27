@@ -1,0 +1,24 @@
+{
+  "name": "prism-studio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc --noEmit && vite build && node tools/package.mjs && zip -qr dist/figma.zip figma",
+    "start": "node --experimental-strip-types apps/api/server.mjs",
+    "test": "node --experimental-strip-types --test tests/*.test.mjs",
+    "compare": "node tools/compare.mjs"
+  },
+  "dependencies": {
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "lucide-react": "0.487.0"
+  },
+  "devDependencies": {
+    "vite": "6.4.3",
+    "typescript": "5.9.3",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "playwright": "1.60.0",
+    "prettier": "3.8.3"
+  }
+}

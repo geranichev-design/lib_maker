@@ -1,0 +1,17 @@
+<meta charset="utf-8"><style>body{font:13px system-ui;margin:18px}button,input{display:block;margin:10px 0}button{background:#6546e8;color:white;border:none;border-radius:7px;padding:10px}</style>
+<b>Figma → Prism</b>
+<label><input id="resources" style="display:inline" type="checkbox">Додати локальні змінні та стилі файлу</label>
+<button onclick="parent.postMessage({pluginMessage:{action:'export',resources:document.getElementById('resources').checked}},'*')">Зберегти вибране як JSON</button>
+<hr><b>Prism → Figma</b>
+<input id="file" type="file" accept=".json"><p id="info">Оберіть файл стилю з Prism.</p>
+<button id="apply" disabled>Замінити заливку, радіус і відступи</button>
+<script>
+let style
+const send=document.getElementById('apply')
+document.getElementById('file').onchange=async e=>{
+ send.disabled=true
+ try{style=JSON.parse(await e.target.files[0].text());document.getElementById('info').textContent=style.name+' · '+style.color+' · радіус '+style.radius+' px. Відступи зміняться лише для Auto Layout.';send.disabled=false}catch{document.getElementById('info').textContent='Невірний формат'}
+}
+send.onclick=()=>parent.postMessage({pluginMessage:{action:'apply',style}},'*')
+onmessage=e=>{if(!e.data.pluginMessage?.document)return;const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(e.data.pluginMessage)],{type:'application/json'}));a.download="prism-figma.json";a.click()}
+</script>

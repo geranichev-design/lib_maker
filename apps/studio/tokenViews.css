@@ -1,0 +1,293 @@
+.tvModes,
+.tvTools,
+.tvTools label,
+.tvChip,
+.tvBulk label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.tvModes {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  gap: 4px;
+}
+.tvModes select {
+  margin-left: auto;
+}
+.tvModes button {
+  padding: 9px 11px;
+}
+.tvPanel {
+  padding: 20px 0;
+  min-width: 0;
+  font-size: 13px;
+}
+.tvTools {
+  gap: 12px;
+}
+.tvTools input:not([type="checkbox"]),
+.tvTools select,
+.tvBulk input:not([type="checkbox"]),
+.tvSample select,
+.tvModes select {
+  background: white;
+  border: 1px solid var(--line);
+  padding: 8px;
+  border-radius: 3px;
+  min-width: 0;
+  max-width: 100%;
+}
+.tvTools input[type="color"] {
+  width: 42px;
+  height: 36px;
+  padding: 3px;
+  cursor: pointer;
+}
+.tvTools select,
+.tvTools label {
+  max-width: min(100%, 340px);
+}
+.tvPanel p {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+.tvChip {
+  font: 12px var(--mono);
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.tvChip i {
+  display: block;
+  width: 24px;
+  height: 24px;
+  box-shadow: inset 0 0 0 1px #20231d20;
+  border-radius: 2px;
+}
+.tvTree {
+  padding: 20px;
+  overflow: auto;
+  background:
+    linear-gradient(#55594c09 1px, transparent 1px),
+    linear-gradient(90deg, #55594c09 1px, transparent 1px), var(--desk);
+  background-size: 24px 24px;
+  border: 1px solid var(--line);
+}
+.tvTree,
+.tvTree ul {
+  list-style: none;
+}
+.tvTree ul {
+  padding-left: 28px;
+}
+.tvTree li {
+  position: relative;
+  min-width: max-content;
+  padding-top: 10px;
+}
+.tvTree > li {
+  padding: 0;
+}
+.tvTree ul li:before {
+  content: "";
+  position: absolute;
+  left: -14px;
+  top: 0;
+  height: 100%;
+  border-left: 1px solid #a0a49b;
+}
+.tvTree ul li:last-child:before {
+  height: 32px;
+}
+.tvTree ul li:after {
+  content: "";
+  position: absolute;
+  left: -14px;
+  width: 14px;
+  top: 32px;
+  border-top: 1px solid #a0a49b;
+}
+.tokenStudio .tvNode {
+  background: var(--stock, #fff);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: fit-content;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid #c9ccc3;
+  border-radius: 2px;
+  font-size: 13px;
+}
+.tokenStudio .tvNode[aria-pressed="true"] {
+  border-color: var(--signal);
+  background: white;
+}
+.tvNode small,
+.tvTier,
+.tvBulk small {
+  color: var(--muted);
+  font: 11px var(--mono);
+}
+.tvNode b {
+  font-weight: 550;
+}
+.tvScale {
+  display: grid;
+  grid-template-columns: repeat(11, minmax(0, 1fr));
+  gap: 2px;
+  margin: 24px 0;
+  font: 13px var(--mono);
+}
+.tvScale div div {
+  height: 108px;
+  margin-bottom: 12px;
+  border: 1px solid #2324200d;
+}
+.tvScale small {
+  display: block;
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 11px;
+}
+.tvCompare {
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border: 1px solid var(--line);
+}
+.tvSample {
+  padding: 14px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+.tvSample select {
+  justify-self: start;
+  color: var(--ink);
+}
+.tvSample > div {
+  display: grid;
+  justify-items: center;
+  align-items: center;
+  min-height: 86px;
+  overflow: auto;
+}
+.tokenStudio .tvPair {
+  grid-column: 1/-1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: 100%;
+  border-top: 1px solid var(--line);
+  gap: 6px 0;
+  padding: 10px 0;
+  border-radius: 0;
+  text-align: left;
+}
+.tvPair strong {
+  grid-column: 1/-1;
+  padding: 0 14px;
+  font-size: 12px;
+  font-weight: 550;
+  overflow-wrap: anywhere;
+}
+.tvPair .tvChip {
+  padding: 0 14px;
+}
+.tvBulk {
+  border-top: 1px solid var(--line);
+  padding: 10px 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+}
+.tvBulk label {
+  overflow-wrap: anywhere;
+  flex-wrap: nowrap;
+  font: 12px var(--mono);
+}
+.tvBulk:has(:checked) {
+  background: var(--desk);
+}
+@container (max-width:800px) {
+  .tvScale {
+    grid-template-columns: repeat(auto-fit, minmax(76px, 1fr));
+    row-gap: 18px;
+  }
+  .tvScale div div {
+    height: 66px;
+  }
+  .tvModes select {
+    margin-left: 0;
+  }
+}
+@container (max-width:540px) {
+  .tvBulk {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .tvBulk small {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .tvBulk > input {
+    grid-row: 1/3;
+    grid-column: 2;
+  }
+  .tvTree {
+    padding: 8px;
+  }
+  .tvTree ul {
+    padding-left: 16px;
+  }
+  .tvModes button {
+    padding: 7px;
+  }
+  .tokenStudio .tvNode {
+    gap: 6px;
+    flex-wrap: wrap;
+    max-width: 230px;
+  }
+  .tvNode small {
+    width: 100%;
+  }
+  .tvSample {
+    padding: 8px;
+  }
+  .tvPair .tvChip {
+    padding: 0 8px;
+  }
+}
+.tvWarning {
+  color: #913213;
+  background: #fff0e6;
+  padding: 7px 10px;
+  justify-self: start;
+  border-left: 2px solid var(--signal);
+  font-size: 12px;
+}
+.tvReceipt {
+  padding: 8px 12px;
+  justify-content: space-between;
+  background: var(--desk);
+  font-size: 12px;
+}
+.tvReceipt button {
+  font-weight: 600;
+}
+.tvSample {
+  align-content: start;
+  grid-template-rows: auto minmax(86px, auto) auto;
+}
+.tvSample select {
+  align-self: start;
+}
+.tvSample .tvWarning {
+  color: #862b0b;
+}
+.tvTree .tvNode b {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}

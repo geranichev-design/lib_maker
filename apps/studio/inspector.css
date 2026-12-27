@@ -1,0 +1,411 @@
+.quickTools,
+.quickGroups,
+.sampleControls,
+.popHead,
+.popMenu button {
+  display: flex;
+  align-items: center;
+}
+.quickTools {
+  padding: 10px 3%;
+  justify-content: space-between;
+  gap: 9px;
+  border-bottom: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+.quickGroups,
+.sampleControls {
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.sampleControls select,
+.quickGroups button,
+.shell .propertyPop button:not(.colors button) {
+  border-radius: 3px;
+  font-size: 12px;
+}
+.sampleControls select {
+  border: 1px solid var(--line);
+  padding: 6px;
+  color: var(--ink);
+  background: #ffffffad;
+  max-width: 140px;
+}
+.quickGroups button {
+  padding: 7px 8px;
+  color: #454641;
+  gap: 6px;
+}
+.quickGroups button:hover,
+.shell .propertyPop button:not(.colors button):hover {
+  background: var(--desk);
+}
+.quickGroups button[aria-pressed="true"] {
+  background: var(--desk);
+  box-shadow: inset 0 -2px var(--signal);
+}
+.quickGroups svg {
+  height: 14px;
+  width: 14px;
+}
+.shell .propertyPop {
+  position: fixed;
+  z-index: 1000;
+  isolation: isolate;
+  background: var(--grain), var(--stock);
+  border: 1px solid #caccbf;
+  width: min(312px, calc(100vw - 24px));
+  box-shadow:
+    0 2px 5px #1e21190d,
+    0 14px 40px #20231b24;
+  border-radius: 6px;
+  max-height: calc(100dvh - 24px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  outline: none;
+}
+.shell .propertyPop:focus-visible {
+  outline: none;
+}
+.popHead {
+  padding: 7px 10px;
+  gap: 6px;
+  position: sticky;
+  top: 0;
+  background: var(--stock);
+  border-bottom: 1px solid var(--line);
+  z-index: 2;
+}
+.popHead strong,
+.popHead small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.popHead strong {
+  padding-left: 5px;
+  font-size: 14px;
+}
+.popHead small {
+  margin-left: 3px;
+  max-width: 120px;
+  font: 11px var(--mono);
+}
+.popHead button:last-child {
+  margin-left: auto;
+}
+.popMenu {
+  padding: 6px;
+}
+.popMenu button {
+  padding: 11px;
+  width: 100%;
+  justify-content: start;
+  gap: 10px;
+}
+.popMenu button svg:last-child {
+  margin-left: auto;
+  color: var(--muted);
+}
+.shell .propertyPop section {
+  padding: 16px;
+  border-bottom: none;
+}
+.shell .propertyPop section + section {
+  border-top: 1px solid var(--line);
+}
+.shell .propertyPop section > :first-child,
+.shell .propertyPop .fontPicker label {
+  margin-top: 0;
+}
+.shell .propertyPop .manageType {
+  margin: 5px 0 10px;
+  padding-left: 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.shell .propertyPop select,
+.shell .propertyPop .paint,
+.partSettings input {
+  width: 150px;
+  min-width: 0;
+  max-width: 60%;
+}
+.shell .propertyPop label {
+  gap: 6px;
+}
+.propertyPop .sharedNote {
+  margin: 10px 16px;
+  border-left: 2px solid var(--signal);
+  padding-left: 9px;
+  font-size: 12px;
+}
+.partSettings input {
+  font: inherit;
+  background: white;
+  padding: 7px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+}
+.componentActions h3 {
+  margin-top: 22px;
+}
+.shell .propertyPop .custom button {
+  width: 104px;
+}
+.shell .propertyPop .colors {
+  gap: 12px;
+}
+.openLayer {
+  margin: 8px 20px;
+}
+@container (max-width:840px) {
+  .quickTools {
+    justify-content: start;
+  }
+  .quickGroups {
+    gap: 1px;
+  }
+  .quickGroups button {
+    padding: 7px 6px;
+  }
+}
+@media (max-width: 600px) {
+  .shell .propertyPop {
+    top: auto !important;
+    left: 8px !important;
+    bottom: 8px;
+    width: calc(100vw - 16px);
+    max-height: 55dvh;
+    border-radius: 12px;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .popHead button,
+  .popMenu button {
+    min-height: 38px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .propertyPop {
+    animation: appear 0.12s ease-out;
+  }
+  @keyframes appear {
+    from {
+      opacity: 0;
+      transform: translateY(3px);
+    }
+  }
+}
+.shell .propertyPop .fontSpecimen {
+  display: none;
+}
+.shell .propertyPop .range {
+  margin-top: 12px;
+  font-size: 12px;
+}
+.shell .propertyPop .range > span {
+  margin-top: 2px;
+}
+.shell .propertyPop .precise {
+  padding: 2px 6px;
+}
+.shell .propertyPop .range .fieldTitle {
+  min-height: 18px;
+}
+.shell .propertyPop .manageType {
+  margin: 2px 0 7px;
+  font-size: 11px;
+}
+.shell .propertyPop .range:first-child {
+  margin: 0;
+}
+.anatomy .relations,
+.anatomy .handoff {
+  padding: 14px var(--pad);
+  border-top: 1px solid var(--line);
+}
+.anatomy .relations summary {
+  cursor: pointer;
+  color: var(--muted);
+  font: 12px var(--mono);
+}
+.anatomy .relations[open] summary {
+  margin-bottom: 10px;
+}
+.anatomy .aTitle h1 {
+  margin-bottom: 12px;
+}
+@media (max-width: 600px) {
+  .shell .propertyPop {
+    max-height: 50dvh;
+  }
+}
+@media (max-width: 600px) {
+  .shell:has(.propertyPop) .canvas {
+    padding-bottom: 52dvh;
+  }
+  .shell .propertyPop .range {
+    margin-top: 7px;
+  }
+  .shell .propertyPop section {
+    padding: 12px 16px;
+  }
+}
+.gapControl {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 13px;
+  margin-bottom: 14px;
+}
+.gapControl small {
+  display: block;
+  margin-bottom: 6px;
+}
+.propertyPop[data-section="Макет"] {
+  width: min(456px, calc(100vw - 24px));
+}
+.shell .propertyPop .builder .paper {
+  border: 0;
+  box-shadow: none;
+  margin: 0;
+  padding: 14px;
+}
+.propertyPop .toolbox .flow,
+.propertyPop .toolbox .local {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(165px, 100%), 1fr));
+  align-items: start;
+}
+.shell .propertyPop .builder label {
+  display: grid;
+  margin: 0;
+  gap: 6px;
+  min-width: 0;
+}
+.shell .propertyPop .builder label:has(input[type="checkbox"]) {
+  display: flex;
+}
+.shell .propertyPop .builder :is(input:not([type="checkbox"]), select) {
+  max-width: 100%;
+  width: 100%;
+}
+.propertyPop .partLayout {
+  margin: 6px 10px;
+}
+.propertyPop[data-section="Правила"] {
+  width: min(420px, calc(100vw - 24px));
+}
+.shell .propertyPop .inlineRules :is(select, input) {
+  width: auto;
+  max-width: 100%;
+  min-width: 0;
+  font-size: 12px;
+  border: 1px solid var(--line);
+  padding: 6px;
+  border-radius: 2px;
+}
+.shell .propertyPop .inlineRules label {
+  width: 100%;
+}
+.inlineRules input[type="number"] {
+  width: 70px !important;
+}
+.inlineRules input[type="color"] {
+  padding: 1px !important;
+}
+.inlineRules p {
+  font-size: 12px;
+  line-height: 1.5;
+}
+.shell .propertyPop .range {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 87px;
+  gap: 11px;
+  align-items: center;
+  margin-top: 8px;
+}
+.shell .propertyPop .range .precise {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 31px;
+  border: 1px solid transparent;
+}
+.shell .range .precise:focus-within {
+  border-color: var(--signal);
+  background: white;
+}
+.shell .range .precise input {
+  height: 100%;
+  width: 54px;
+  padding: 0;
+  outline: 0;
+  font: 13px var(--mono);
+}
+.currentSample {
+  font: 12px var(--mono);
+  color: var(--muted);
+}
+.shell .propertyPop .ruleLink {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  align-items: center;
+  text-align: left;
+  padding: 8px;
+  margin-block: 6px;
+  background: var(--desk);
+}
+.ruleLink small {
+  display: block;
+  font: 11px var(--mono);
+  margin-top: 4px;
+}
+.ruleLink b {
+  font: 12px var(--mono);
+}
+.flow .gapControl {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  flex: 1;
+  min-width: 150px;
+}
+.flow .gapControl .range {
+  font-size: 12px;
+}
+.flow .gapControl .precise {
+  margin-top: 6px;
+  background: white;
+  border: 1px solid var(--line);
+  padding-right: 8px;
+}
+.flow .gapControl .precise input {
+  height: 32px;
+  flex: 1;
+  border: none;
+}
+.dimensionFields {
+  border-bottom: 1px solid var(--line);
+  padding: 0 0 10px;
+  margin-bottom: 12px;
+}
+.dimensionFields summary {
+  cursor: pointer;
+  font-weight: 550;
+}
+.dimensionFields > button {
+  font-size: 12px;
+  margin-top: 6px;
+}
+.shell .left h4:has(button) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.shell .left h4 button {
+  width: 26px;
+  height: 26px;
+  padding: 4px;
+  justify-content: center;
+}

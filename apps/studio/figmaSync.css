@@ -1,0 +1,76 @@
+.shell dialog:has(.import .fgReview) {
+  width: min(800px, 96vw);
+}
+.import label.fgVariables,
+.fgFilters,
+.fgTarget,
+.fgReview article > label,
+.fgReview footer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.fgReview {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.fgReview article {
+  border-top: 1px solid var(--line);
+  padding: 14px 0;
+}
+.fgReview article > label b {
+  flex: 1;
+  min-width: 110px;
+}
+.fgReview article[data-status="Конфлікт"] label small {
+  color: #ad390c;
+}
+.fgReview details {
+  margin: 6px 0 0 22px;
+}
+.fgReview summary {
+  color: var(--muted);
+}
+.fgTarget,
+.fgFilters {
+  margin: 10px 0;
+}
+.fgFilters input,
+.fgFilters select {
+  min-width: 0;
+  flex: 1 0 140px;
+}
+.fgField {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px;
+  padding: 6px;
+  align-items: center;
+  background: var(--desk);
+}
+.fgField code {
+  font: 12px var(--mono);
+}
+.fgField select {
+  min-width: 0;
+}
+.fgReview footer {
+  position: sticky;
+  bottom: -24px;
+  background: var(--stock, #fff);
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+  justify-content: flex-end;
+}
+@media (max-width: 560px) {
+  .fgField {
+    grid-template-columns: 1fr 1fr;
+  }
+  .fgField select {
+    grid-column: 1/-1;
+  }
+  .fgReview article > label small {
+    width: 100%;
+  }
+}

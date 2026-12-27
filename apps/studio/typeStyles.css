@@ -1,0 +1,98 @@
+.paper.typeStyles {
+  margin-bottom: 18px;
+  padding: 20px;
+  overflow-wrap: anywhere;
+}
+.typeStyles .typeLine {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.typeLine strong {
+  font-size: 15px;
+  margin-right: auto;
+  min-width: 0;
+  flex: 1 1 132px;
+}
+.typeStyles article {
+  border-top: 1px solid var(--line);
+  margin-top: 14px;
+  padding-top: 12px;
+}
+.typeStyles form,
+.typeGrid {
+  display: grid;
+  gap: 14px;
+  margin-top: 10px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.typeGrid {
+  grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+}
+.typeStyles .typeGrid label {
+  display: grid;
+  gap: 6px;
+  font-size: 12px;
+  color: #56566a;
+}
+.typeStyles input,
+.typeStyles .fontPicker select {
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  border: 1px solid #dedee8;
+  background: white;
+  color: #282838;
+  border-radius: 7px;
+  padding: 8px;
+  font-size: 13px;
+  height: 36px;
+}
+.typeStyles .fontSpecimen {
+  display: none;
+}
+.typePreview {
+  background: #f7f7fb;
+  border-radius: 8px;
+  padding: 14px;
+  margin: 10px 0;
+  overflow: auto;
+  max-height: 240px;
+}
+.typeStyles small,
+.typeStyles p {
+  display: block;
+  font-size: 12px;
+  color: #626276;
+  margin: 6px 0 0;
+  line-height: 1.5;
+}
+.typeStyles [aria-pressed="true"],
+.propertyPop .manageType {
+  color: var(--accent);
+}
+.typeStyles [role="alert"] {
+  color: #be2544;
+}
+
+.typeStyles > .typeLine > small {
+  margin: 0 12px 0 0;
+}
+@media (max-width: 530px) {
+  .typeStyles > .typeLine > small {
+    order: 3;
+    flex-basis: 100%;
+  }
+  .paper.typeStyles {
+    padding: 14px;
+  }
+  .typeStyles .typeLine .primary {
+    font-size: 12px;
+    padding: 9px;
+  }
+  .typeStyles article .typeLine strong {
+    flex-basis: 100%;
+  }
+}

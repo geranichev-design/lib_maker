@@ -1,0 +1,189 @@
+.shell .iconLibrary {
+  width: min(1040px, 96vw);
+  height: min(740px, 92dvh);
+  max-height: 95dvh;
+  padding: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  color: #282938;
+}
+.iconLibrary > header {
+  padding: 14px 20px !important;
+  gap: 8px;
+  border-bottom: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+.iconLibrary header button {
+  font-size: 13px;
+}
+.iconBody {
+  display: grid;
+  grid-template-columns: 205px minmax(0, 1fr);
+  flex: 1;
+  min-height: 0;
+}
+.iconBody nav,
+.iconBody main {
+  overflow: auto;
+  padding: 18px;
+}
+.iconBody nav {
+  background: #fafafd;
+  border-right: 1px solid var(--line);
+  padding: 15px 10px;
+}
+.iconBody nav button {
+  display: flex;
+  width: 100%;
+  justify-content: start;
+  padding: 11px;
+  text-align: left;
+}
+.iconBody nav small,
+.iconTools .search {
+  margin-left: auto;
+}
+.iconTools {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.iconTools b {
+  font-size: 16px;
+}
+.iconTools.actions {
+  margin: 12px 0;
+  min-height: 38px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 10px;
+}
+.iconTools .search {
+  width: min(230px, 100%);
+}
+.iconPanel {
+  position: relative;
+  border-radius: 10px;
+  border: 1px solid #ded6ff;
+  padding: 16px 40px 16px 16px;
+  background: #faf9ff;
+}
+.iconPanel .cancelPanel {
+  position: absolute;
+  right: 4px;
+  top: 4px;
+}
+.iconPanel .note {
+  margin: 0 12px;
+  width: 45%;
+}
+.iconPanel .tagChoice {
+  display: inline-flex;
+  align-items: center;
+  margin: 4px;
+  padding: 6px 10px;
+  gap: 5px;
+  border: 1px solid #dddde8;
+  border-radius: 16px;
+  background: white;
+}
+.iconGrid,
+.catalog {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(auto-fill, minmax(115px, 1fr));
+}
+.catalog {
+  grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
+}
+.catalog svg {
+  width: 22px;
+  height: 22px;
+}
+.iconGrid button {
+  position: relative;
+  border: 1px solid var(--line);
+  padding: 20px 8px 12px;
+  flex-direction: column;
+  min-height: 118px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.iconGrid button > svg {
+  position: absolute;
+  right: 7px;
+  top: 7px;
+}
+.iconGrid button span,
+.iconGrid button small {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.iconGrid img {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+  margin-bottom: 5px;
+}
+.iconLibrary button[aria-pressed="true"] {
+  background: #f0ecff;
+  border-color: #8366ee;
+  color: #573bce;
+}
+.iconEmpty {
+  text-align: center;
+  padding: 60px 10px;
+  border: 1px dashed #ccc8df;
+  border-radius: 14px;
+}
+.iconEmpty h3 {
+  justify-content: center;
+  margin-top: 12px;
+}
+.iconEmpty svg {
+  width: 32px;
+  height: 32px;
+  color: var(--accent);
+}
+.propertyPop .pickIcon {
+  width: 100%;
+  margin-top: 8px;
+  background: #f5f3ff;
+  color: var(--accent);
+}
+@media (max-width: 700px) {
+  .iconBody {
+    display: flex;
+    flex-direction: column;
+  }
+  .iconBody nav {
+    display: flex;
+    flex: none;
+    overflow: auto;
+    white-space: nowrap;
+    padding: 4px;
+  }
+  .iconBody nav button {
+    width: auto;
+  }
+  .iconBody nav h4,
+  .top .iconText {
+    display: none;
+  }
+  .iconTools .search {
+    margin: 0;
+  }
+  .iconLibrary > header {
+    padding: 8px !important;
+  }
+  .iconBody main {
+    padding: 10px;
+  }
+  .iconPanel .note {
+    width: 100%;
+    margin: 8px 0;
+  }
+}
